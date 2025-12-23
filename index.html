@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>To Do Application</title>
+        <style>
+            .main-container{
+                display:flex;
+                justify-content: center;
+                background-color: rgb(247, 54, 247);
+                margin:10px;
+               border-radius:  0 0 100px 100px;
+                
+
+            }
+            .todo-image{
+                height:50px;
+                width:60px;
+                margin-top: 10px;
+                margin-left: 3px;
+            }
+           .Adding-items-container{
+          display: flex;
+            width:50%;
+            height:70px;
+            background-color:rgb(247, 54, 247);
+            bottom:0px;
+            justify-content: center;
+            margin-left: 300px;
+              border-radius: 100px 100px 0 0;
+            align-items: center;
+            position: fixed;
+           }
+           #itemAdd{
+            width:50%;
+            height:40px;
+           margin-left: 10px;
+           border:1px solid black;
+           border-radius: 10px;
+           
+
+           }
+           #add-button{
+            height:50px;
+            width:50px;
+            margin-left: 10px;
+            cursor: pointer;
+           
+           }
+           .items-container{
+          border:1px solid black ;
+          padding:10px;
+          margin:20px;
+          
+            
+            
+           }
+           .deleteItem{
+            height:30px;
+            width:30px;
+            margin-left: 270px;
+            cursor: pointer;
+            
+           }
+           .todo-Items{
+            padding:4px;
+            border:2px solid black;
+            margin:10px;
+            width:400px;
+            border-radius: 20px;
+            display:flex;
+            padding:10px;
+            font-size: 25px;
+            margin-left:600px ;
+            margin-top: 20px;
+            background-color: rgb(241, 113, 241);
+            color:white;
+           }
+         
+
+        </style>
+    </head>
+    <body>
+        <div class="todoContainer">
+       
+        <div class="main-container">
+            <img src="ToDo.png" class="todo-image"/>
+            <h1>Task List</h1>
+        </div>
+        <div id="todo-items-container"> </div>
+
+        <div class="Adding-items-container">
+            <input type="text" id="itemAdd" placeholder="Add a task"/>
+            <img src="add.png"id="add-button" onclick="Addtodo()" />
+            
+        </div>
+        </div>
+       
+
+        <script>
+            const todoItem=["Today","Planned","personal","Week","Shopping","Friends"];
+            function  DisplayToDoItems(){
+                const todoItemsContainer=document.getElementById("todo-items-container");
+                todoItemsContainer.innerHTML="";
+               
+
+                for(let i=0;i<todoItem.length;i++){
+                    todoItemsContainer.innerHTML+=`<div class="todo-Items">${todoItem[i]}
+                    <img src="delete.png" onclick="deleteTask(${i})" class="deleteItem"/>
+                    </div>`; 
+                }
+            }
+            DisplayToDoItems();
+
+            function Addtodo(){
+                
+                const input=document.getElementById("itemAdd");
+                const newItem=input.value;
+
+                if(!newItem.trim()){
+                    alert("please enter valid input.");
+                    return;
+                }
+                todoItem.push(input.value);
+                input.value="";
+
+              DisplayToDoItems();
+            }
+
+            function deleteTask(index){
+                todoItem.splice(index,1);
+               DisplayToDoItems();
+            }
+        </script>
+    </body>
+</html>
